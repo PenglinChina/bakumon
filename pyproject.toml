@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bakumon"
+version = "0.1.0"
+description = "无端联想防护层：在 agent / harness / 思考步级别为每条主张索取依据"
+requires-python = ">=3.10"
+dependencies = []          # 核心零依赖，纯标准库
+readme = "README.md"
+license = "MIT"
+
+[project.optional-dependencies]
+dev = []                   # 用标准库 unittest，不引入 pytest
+openai = []                # 走 urllib，无需 SDK
+
+[project.scripts]
+bakumon = "bakumon.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["bakumon*"]
+
+[tool.setuptools.package-data]
+bakumon = ["rules/data/*.json"]

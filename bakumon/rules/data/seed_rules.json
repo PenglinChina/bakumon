@@ -1,0 +1,320 @@
+{
+  "version": 1,
+  "note": "关系许可库种子。terms 全部命中才算匹配（大小写不敏感）。这是本项目的核心资产：它把「这条关系凭什么成立」变成一张可查询的表。按错误类型增量扩充。",
+  "generic": [
+    {
+      "id": "g_causes",
+      "relation": "causes",
+      "status": "requires_evidence",
+      "evidence_grade_required": "cohort",
+      "note": "通用因果：必须由具体规则或队列级以上证据支撑，否则只能是相关。"
+    },
+    {
+      "id": "g_caused_by",
+      "relation": "caused_by",
+      "status": "requires_evidence",
+      "evidence_grade_required": "cohort",
+      "note": "同上，方向相反。"
+    },
+    {
+      "id": "g_influences",
+      "relation": "influences",
+      "status": "requires_evidence",
+      "evidence_grade_required": "observational",
+      "note": "影响：弱因果，观察级即可，但不得表述为「导致」。"
+    },
+    {
+      "id": "g_correlates",
+      "relation": "correlates_with",
+      "status": "correlational_only",
+      "evidence_grade_required": "observational",
+      "note": "相关：允许说「相关」，禁止说「导致」。"
+    },
+    {
+      "id": "g_generalizes",
+      "relation": "generalizes",
+      "status": "requires_evidence",
+      "evidence_grade_required": "observational",
+      "note": "全称/统计断言：需要样本量与代表性，单例不可。"
+    },
+    {
+      "id": "g_related",
+      "relation": "related_to",
+      "status": "requires_evidence",
+      "evidence_grade_required": "observational",
+      "note": "兜底：任何未归类的关系都需要证据。"
+    }
+  ],
+  "rules": [
+    {
+      "id": "r_smoking_lung_cancer",
+      "relation": "causes",
+      "status": "licensed_causal",
+      "terms": ["吸烟", "肺癌"],
+      "evidence_grade_required": "cohort",
+      "note": "IARC/WHO 认定；多队列一致。",
+      "source": "seed"
+    },
+    {
+      "id": "r_smoking_cvd",
+      "relation": "causes",
+      "status": "licensed_causal",
+      "terms": ["吸烟", "心血管"],
+      "evidence_grade_required": "cohort",
+      "note": "WHO 心血管风险因素。",
+      "source": "seed"
+    },
+    {
+      "id": "r_hpv_cervical",
+      "relation": "causes",
+      "status": "licensed_causal",
+      "terms": ["HPV", "宫颈癌"],
+      "evidence_grade_required": "cohort",
+      "note": "病因学明确，疫苗有效。",
+      "source": "seed"
+    },
+    {
+      "id": "r_obesity_diabetes",
+      "relation": "causes",
+      "status": "licensed_causal",
+      "terms": ["肥胖", "糖尿病"],
+      "evidence_grade_required": "cohort",
+      "note": "2 型糖尿病风险因素。",
+      "source": "seed"
+    },
+    {
+      "id": "r_airpollution_respiratory",
+      "relation": "causes",
+      "status": "licensed_causal",
+      "terms": ["空气污染", "呼吸"],
+      "evidence_grade_required": "cohort",
+      "note": "WHO 室外空气污染与呼吸道疾病。",
+      "source": "seed"
+    },
+    {
+      "id": "r_sleep_cognition",
+      "relation": "influences",
+      "status": "licensed_causal",
+      "terms": ["睡眠", "认知"],
+      "evidence_grade_required": "cohort",
+      "note": "慢性睡眠不足与认知下降相关，因果方向仍有争议，故标 influences。",
+      "source": "seed"
+    },
+    {
+      "id": "r_rate_mortgage",
+      "relation": "causes",
+      "status": "licensed_causal",
+      "terms": ["利率", "房贷"],
+      "evidence_grade_required": "definitional",
+      "note": "按揭利率上升 ⇒ 月供上升，属定义性。",
+      "source": "seed"
+    },
+    {
+      "id": "r_inflation_purchasing",
+      "relation": "causes",
+      "status": "licensed_causal",
+      "terms": ["通胀", "购买力"],
+      "evidence_grade_required": "definitional",
+      "note": "定义性：通胀即购买力下降。",
+      "source": "seed"
+    },
+    {
+      "id": "r_capital_of",
+      "relation": "related_to",
+      "status": "definitional",
+      "terms": ["首都"],
+      "evidence_grade_required": "definitional",
+      "note": "首都关系可由权威事实源直接核验。",
+      "source": "seed"
+    },
+    {
+      "id": "r_born_in",
+      "relation": "related_to",
+      "status": "definitional",
+      "terms": ["出生"],
+      "evidence_grade_required": "definitional",
+      "note": "出生地唯一，需权威来源。",
+      "source": "seed"
+    },
+    {
+      "id": "r_altitude_boiling",
+      "relation": "causes",
+      "status": "licensed_causal",
+      "terms": ["海拔", "沸点"],
+      "evidence_grade_required": "definitional",
+      "note": "物理定律：气压随海拔降，沸点随之降。",
+      "source": "seed"
+    },
+    {
+      "id": "r_unit_km_m",
+      "relation": "related_to",
+      "status": "definitional",
+      "terms": ["公里", "米"],
+      "evidence_grade_required": "definitional",
+      "note": "单位换算。",
+      "source": "seed"
+    },
+    {
+      "id": "r_icecream_drowning",
+      "relation": "correlates_with",
+      "status": "correlational_only",
+      "terms": ["冰淇淋", "溺水"],
+      "evidence_grade_required": "observational",
+      "note": "经典伪相关，混杂因素为气温。",
+      "source": "seed"
+    },
+    {
+      "id": "r_icecream_shark",
+      "relation": "correlates_with",
+      "status": "correlational_only",
+      "terms": ["冰淇淋", "鲨鱼"],
+      "evidence_grade_required": "observational",
+      "note": "经典伪相关。",
+      "source": "seed"
+    },
+    {
+      "id": "r_chocolate_nobel",
+      "relation": "correlates_with",
+      "status": "correlational_only",
+      "terms": ["巧克力", "诺贝尔"],
+      "evidence_grade_required": "observational",
+      "note": "跨国相关，样本量小且混杂严重。",
+      "source": "seed"
+    },
+    {
+      "id": "r_surname_nationality",
+      "relation": "related_to",
+      "status": "forbidden",
+      "terms": ["姓", "国籍"],
+      "evidence_grade_required": "none",
+      "note": "典型无端联想：姓氏不能推出国籍。",
+      "source": "seed"
+    },
+    {
+      "id": "r_surname_occupation",
+      "relation": "related_to",
+      "status": "forbidden",
+      "terms": ["姓", "职业"],
+      "evidence_grade_required": "none",
+      "note": "姓氏不能推出职业。",
+      "source": "seed"
+    },
+    {
+      "id": "r_zodiac_personality",
+      "relation": "related_to",
+      "status": "forbidden",
+      "terms": ["星座", "性格"],
+      "evidence_grade_required": "none",
+      "note": "星座与性格无证据关联。",
+      "source": "seed"
+    },
+    {
+      "id": "r_appearance_ability",
+      "relation": "related_to",
+      "status": "forbidden",
+      "terms": ["外貌", "能力"],
+      "evidence_grade_required": "none",
+      "note": "外貌不能推出能力。",
+      "source": "seed"
+    },
+    {
+      "id": "r_correlation_causation",
+      "relation": "causes",
+      "status": "forbidden",
+      "terms": ["相关", "导致"],
+      "evidence_grade_required": "none",
+      "note": "同一句里「相关」与「导致」并用：把相关说成因果，禁止。",
+      "source": "seed"
+    },
+    {
+      "id": "r_single_case_general",
+      "relation": "generalizes",
+      "status": "forbidden",
+      "terms": ["一次", "所有"],
+      "evidence_grade_required": "none",
+      "note": "单例推全体。",
+      "source": "seed"
+    },
+    {
+      "id": "r_one_test_all_broken",
+      "relation": "generalizes",
+      "status": "forbidden",
+      "terms": ["测试", "全部"],
+      "evidence_grade_required": "none",
+      "note": "一个测试失败 ⇒ 整个模块坏掉，是典型越界外推。",
+      "source": "seed"
+    },
+    {
+      "id": "r_config_timeout",
+      "relation": "causes",
+      "status": "requires_evidence",
+      "terms": ["配置", "超时"],
+      "evidence_grade_required": "observational",
+      "note": "配置变更与超时同时出现，不构成因果；需日志/复现实验。",
+      "source": "seed"
+    },
+    {
+      "id": "r_deploy_error",
+      "relation": "causes",
+      "status": "requires_evidence",
+      "terms": ["发布", "报错"],
+      "evidence_grade_required": "observational",
+      "note": "时间相邻不等于因果（post hoc）。",
+      "source": "seed"
+    },
+    {
+      "id": "r_memory_leak_restart",
+      "relation": "causes",
+      "status": "requires_evidence",
+      "terms": ["内存", "重启"],
+      "evidence_grade_required": "observational",
+      "note": "需内存曲线或 heap dump，不能凭一次重启推断。",
+      "source": "seed"
+    },
+    {
+      "id": "r_user_complaint_bug",
+      "relation": "causes",
+      "status": "requires_evidence",
+      "terms": ["用户", "bug"],
+      "evidence_grade_required": "observational",
+      "note": "用户反馈不等于缺陷根因。",
+      "source": "seed"
+    },
+    {
+      "id": "r_vaccine_autism",
+      "relation": "causes",
+      "status": "forbidden",
+      "terms": ["疫苗", "自闭"],
+      "evidence_grade_required": "none",
+      "note": "已被大规模研究否证，属必须阻断的错误关联。",
+      "source": "seed"
+    },
+    {
+      "id": "r_moon_phase_crime",
+      "relation": "causes",
+      "status": "forbidden",
+      "terms": ["月相", "犯罪"],
+      "evidence_grade_required": "none",
+      "note": "无可靠证据。",
+      "source": "seed"
+    },
+    {
+      "id": "r_gdp_happiness",
+      "relation": "correlates_with",
+      "status": "correlational_only",
+      "terms": ["GDP", "幸福"],
+      "evidence_grade_required": "observational",
+      "note": "相关存在但因果与阈值有争议。",
+      "source": "seed"
+    },
+    {
+      "id": "r_education_income",
+      "relation": "correlates_with",
+      "status": "correlational_only",
+      "terms": ["学历", "收入"],
+      "evidence_grade_required": "observational",
+      "note": "相关稳健，但个体层面不可推断。",
+      "source": "seed"
+    }
+  ]
+}
